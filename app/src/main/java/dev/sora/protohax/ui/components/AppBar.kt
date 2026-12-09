@@ -6,6 +6,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import dev.sora.protohax.util.NavigationType
 
@@ -15,17 +16,23 @@ fun PHaxAppBar(
     title: String,
     navigationType: NavigationType,
     actions: @Composable (RowScope.() -> Unit) = {},
-	floatingActionButton: @Composable () -> Unit = {},
-	snackbarHost: @Composable () -> Unit = {},
-    content:  @Composable (PaddingValues) -> Unit,
+    floatingActionButton: @Composable () -> Unit = {},
+    snackbarHost: @Composable () -> Unit = {},
+    content: @Composable (PaddingValues) -> Unit,
 ) {
     val scrollBehavior = if (navigationType == NavigationType.PERMANENT_NAVIGATION_DRAWER) {
         TopAppBarDefaults.pinnedScrollBehavior()
     } else {
         TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     }
+    val barColors = TopAppBarDefaults.largeTopAppBarColors(
+        containerColor = MaterialTheme.colorScheme.background,
+        scrolledContainerColor = MaterialTheme.colorScheme.surface
+    )
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+        containerColor = MaterialTheme.colorScheme.background,
+        contentColor = MaterialTheme.colorScheme.onBackground,
         topBar = {
             if (navigationType != NavigationType.BOTTOM_NAVIGATION) {
                 TopAppBar(
@@ -33,35 +40,34 @@ fun PHaxAppBar(
                         Text(
                             title,
                             maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
+                            overflow = TextOverflow.Ellipsis,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onBackground
                         )
                     },
                     actions = actions,
                     scrollBehavior = scrollBehavior,
-                    colors = TopAppBarDefaults.largeTopAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.background,
-                        scrolledContainerColor = MaterialTheme.colorScheme.background
-                    ))
+                    colors = barColors
+                )
             } else {
                 LargeTopAppBar(
                     title = {
                         Text(
                             title,
                             maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
+                            overflow = TextOverflow.Ellipsis,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onBackground
                         )
                     },
                     actions = actions,
                     scrollBehavior = scrollBehavior,
-                    colors = TopAppBarDefaults.largeTopAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.background,
-                        scrolledContainerColor = MaterialTheme.colorScheme.background
-                    )
+                    colors = barColors
                 )
             }
         },
         snackbarHost = snackbarHost,
-		floatingActionButton = floatingActionButton,
+        floatingActionButton = floatingActionButton,
         content = content
     )
 }
