@@ -50,7 +50,7 @@ fun PHaxNavigationRail(
 ) {
     NavigationRail(
         modifier = Modifier.fillMaxHeight(),
-        containerColor = MaterialTheme.colorScheme.inverseOnSurface
+        containerColor = MaterialTheme.colorScheme.surface
     ) {
         Layout(
             modifier = Modifier.widthIn(max = 80.dp),
@@ -142,7 +142,11 @@ fun PHaxBottomNavigationBar(
     selectedDestination: String,
     navigateToTopLevelDestination: (PHaxTopLevelDestination) -> Unit
 ) {
-    NavigationBar(modifier = Modifier.fillMaxWidth()) {
+    NavigationBar(
+        modifier = Modifier.fillMaxWidth(),
+        containerColor = MaterialTheme.colorScheme.surface,
+        contentColor = MaterialTheme.colorScheme.onSurface
+    ) {
         TOP_LEVEL_DESTINATIONS.forEach { destination ->
             NavigationBarItem(
                 selected = selectedDestination == destination.route,
@@ -168,7 +172,10 @@ fun PermanentNavigationDrawerContent(
     navigationContentPosition: NavigationContentPosition,
     navigateToTopLevelDestination: (PHaxTopLevelDestination) -> Unit
 ) {
-    PermanentDrawerSheet(modifier = Modifier.sizeIn(minWidth = 200.dp, maxWidth = 300.dp)) {
+    PermanentDrawerSheet(
+        modifier = Modifier.sizeIn(minWidth = 200.dp, maxWidth = 300.dp),
+        drawerContainerColor = MaterialTheme.colorScheme.surface
+    ) {
         Layout(
             modifier = Modifier
                 .background(MaterialTheme.colorScheme.inverseOnSurface)
@@ -264,7 +271,9 @@ fun ModalNavigationDrawerContent(
     navigateToTopLevelDestination: (PHaxTopLevelDestination) -> Unit,
     onDrawerClicked: () -> Unit = {}
 ) {
-    ModalDrawerSheet {
+    ModalDrawerSheet(
+        drawerContainerColor = MaterialTheme.colorScheme.surface
+    ) {
         Layout(
             modifier = Modifier
                 .background(MaterialTheme.colorScheme.inverseOnSurface)
