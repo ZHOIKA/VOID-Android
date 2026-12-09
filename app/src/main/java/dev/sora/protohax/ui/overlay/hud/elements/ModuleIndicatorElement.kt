@@ -18,10 +18,10 @@ class ModuleIndicatorElement : HudElement(HudManager.MODULE_INDICATOR_ELEMENT_ID
 
 	private var sortingModeValue by listValue("SortingMode", SortingMode.values(), SortingMode.LENGTH_DESCENDING)
 	private var textRTLValue by boolValue("TextRTL", true)
-	private var colorModeValue by listValue("ColorMode", ColorMode.values(), ColorMode.HUE)
+	private var colorModeValue by listValue("ColorMode", ColorMode.values(), ColorMode.CUSTOM)
 	private var colorReversedSortValue by boolValue("ColorReversedSort", false)
-	private var colorRedValue by intValue("ColorRed", 255, 0..255).visible { colorModeValue != ColorMode.HUE }
-	private var colorGreenValue by intValue("ColorGreen", 255, 0..255).visible { colorModeValue != ColorMode.HUE }
+	private var colorRedValue by intValue("ColorRed", 155, 0..255).visible { colorModeValue != ColorMode.HUE }
+	private var colorGreenValue by intValue("ColorGreen", 123, 0..255).visible { colorModeValue != ColorMode.HUE }
 	private var colorBlueValue by intValue("ColorBlue", 255, 0..255).visible { colorModeValue != ColorMode.HUE }
 	private var textSizeValue by intValue("TextSize", 15, 10..50).listen {
 		paint.textSize = it * MyApplication.density
