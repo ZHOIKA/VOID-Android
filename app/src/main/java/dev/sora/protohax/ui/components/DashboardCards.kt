@@ -14,6 +14,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -49,20 +50,25 @@ fun CardLoginAlert(
         Card(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(18.dp, 10.dp),
-			onClick = {
-				navigateToTopLevelDestination(TOP_LEVEL_DESTINATIONS.find { it.iconTextId == R.string.tab_accounts } ?: return@Card)
-			}
+                .padding(horizontal = 18.dp, vertical = 10.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.errorContainer,
+                contentColor = MaterialTheme.colorScheme.onErrorContainer
+            ),
+            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+            onClick = {
+                navigateToTopLevelDestination(TOP_LEVEL_DESTINATIONS.find { it.iconTextId == R.string.tab_accounts } ?: return@Card)
+            }
         ) {
             Row(
-                modifier = Modifier.padding(15.dp),
+                modifier = Modifier.padding(18.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(Icons.Default.Warning, null, tint = MaterialTheme.colorScheme.error)
                 Spacer(Modifier.size(12.dp))
                 Text(
                     stringResource(R.string.dashboard_no_account_selected),
-                    color = MaterialTheme.colorScheme.onBackground
+                    fontWeight = FontWeight.Medium
                 )
             }
         }
@@ -80,24 +86,28 @@ fun CardCurrentApplication(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(18.dp, 10.dp),
-		onClick = {
-			pickAppActivityLauncher.launch(Intent(ctx, AppPickerActivity::class.java))
-		}
+            .padding(horizontal = 18.dp, vertical = 10.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surface,
+            contentColor = MaterialTheme.colorScheme.onSurface
+        ),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        onClick = {
+            pickAppActivityLauncher.launch(Intent(ctx, AppPickerActivity::class.java))
+        }
     ) {
-        Column(
-            modifier = Modifier.padding(15.dp)
-        ) {
+        Column(modifier = Modifier.padding(18.dp)) {
             Text(
                 stringResource(if (applicationSelected.value.isEmpty()) R.string.dashboard_select_application else R.string.dashboard_selected_application),
-                color = MaterialTheme.colorScheme.onBackground
+                color = MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.SemiBold
             )
-            Spacer(modifier = Modifier.size(0.dp, 8.dp))
+            Spacer(modifier = Modifier.size(0.dp, 10.dp))
             if (applicationSelected.value.isEmpty()) {
                 Text(
                     stringResource(R.string.dashboard_no_application),
                     fontSize = 14.sp,
-                    color = MaterialTheme.colorScheme.onBackground
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             } else {
                 val lineHeight = 14.sp
@@ -106,29 +116,29 @@ fun CardCurrentApplication(
                         painter = rememberDrawablePainter(ctx.packageManager.getApplicationIcon(applicationSelected.value)),
                         contentDescription = applicationSelected.value,
                         modifier = Modifier
-                            .size(with(LocalDensity.current) { lineHeight.toDp() } + 6.dp)
+                            .size(with(LocalDensity.current) { lineHeight.toDp() } + 8.dp)
                             .clip(CircleShape)
                     )
-                    Spacer(modifier = Modifier.size(6.dp, 0.dp))
+                    Spacer(modifier = Modifier.size(8.dp, 0.dp))
                     Text(
                         "${ctx.packageManager.getApplicationName(applicationSelected.value)} (${applicationSelected.value})",
                         fontSize = lineHeight,
-                        color = MaterialTheme.colorScheme.onBackground,
+                        color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         fontWeight = FontWeight.Bold
                     )
                 }
-                Spacer(modifier = Modifier.size(0.dp, 6.dp))
+                Spacer(modifier = Modifier.size(0.dp, 8.dp))
                 Text(
                     stringResource(R.string.dashboard_current_version, ctx.packageManager.getPackageInfo(applicationSelected.value).versionName),
                     fontSize = lineHeight,
-                    color = MaterialTheme.colorScheme.onBackground
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
                     stringResource(R.string.dashboard_recommended_version, GameSession.RECOMMENDED_VERSION),
                     fontSize = lineHeight,
-                    color = MaterialTheme.colorScheme.onBackground
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
