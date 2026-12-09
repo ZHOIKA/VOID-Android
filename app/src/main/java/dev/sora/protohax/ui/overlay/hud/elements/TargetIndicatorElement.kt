@@ -49,7 +49,7 @@ class TargetIndicatorElement : HudElement(HudManager.TARGET_INDICATOR_ELEMENT_ID
 		val currentHealth: Float
 		val maxHealth: Float
 		if (editMode) {
-			name = "ProtoHax"
+			name = "VOID"
 			health = 0.7f
 			currentHealth = 10f
 			maxHealth = 20f
@@ -88,14 +88,14 @@ class TargetIndicatorElement : HudElement(HudManager.TARGET_INDICATOR_ELEMENT_ID
 		width = nameWidth + lineSpacing * 4
 
 		canvas.drawRoundRect(0f, 0f, width, height, lineSpacing, lineSpacing, Paint().apply {
-			color = Color.argb(100, 255, 255, 255)
+			color = Color.argb(220, 16, 22, 37)
 		})
 
 		canvas.drawText(name, lineSpacing * 2, lineSpacing * 2 - paint.fontMetrics.ascent, paint)
 		canvas.drawText(healthStr, lineSpacing * 2, lineSpacing * 3 + lineHeight - paint.fontMetrics.ascent, paint)
 
 		canvas.drawRoundRect(lineSpacing * 2, lineSpacing * 4 + lineHeight * 2, lineSpacing * 2 + health * nameWidth, lineSpacing * 4 + lineHeight * 3, lineSpacing, lineSpacing, Paint().apply {
-			color = dev.sora.protohax.util.Color.HSBtoRGB(health / 3, 1f, 1f)
+			color = Color.rgb(155, 123, 255)
 		})
 
 		needRefresh.set(true)
